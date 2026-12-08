@@ -1,0 +1,5 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/AmazonDatazone/AmazonDatazone.csproj" />
+    </Folder>
+</Solution>

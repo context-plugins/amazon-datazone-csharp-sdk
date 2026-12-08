@@ -1,0 +1,60 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonDatazone.Core.Enum;
+
+namespace AmazonDatazone.Models.Enums;
+
+[JsonConverter(typeof(StringEnumConverter<StatusListMetadataGenerationRuns>))]
+public sealed class StatusListMetadataGenerationRuns : OpenStringEnum<StatusListMetadataGenerationRuns>
+{
+    private StatusListMetadataGenerationRuns(string value) : base(value)
+    {
+    }
+
+    public static readonly StatusListMetadataGenerationRuns Submitted = new("SUBMITTED");
+
+    public static readonly StatusListMetadataGenerationRuns InProgress = new("IN_PROGRESS");
+
+    public static readonly StatusListMetadataGenerationRuns Canceled = new("CANCELED");
+
+    public static readonly StatusListMetadataGenerationRuns Succeeded = new("SUCCEEDED");
+
+    public static readonly StatusListMetadataGenerationRuns Failed = new("FAILED");
+
+    public static readonly StatusListMetadataGenerationRuns PartiallySucceeded = new("PARTIALLY_SUCCEEDED");
+
+    public TResult Match<TResult>(Func<TResult> onSubmitted,
+        Func<TResult> onInProgress,
+        Func<TResult> onCanceled,
+        Func<TResult> onSucceeded,
+        Func<TResult> onFailed,
+        Func<TResult> onPartiallySucceeded,
+        Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == Submitted => onSubmitted(),
+            _ when this == InProgress => onInProgress(),
+            _ when this == Canceled => onCanceled(),
+            _ when this == Succeeded => onSucceeded(),
+            _ when this == Failed => onFailed(),
+            _ when this == PartiallySucceeded => onPartiallySucceeded(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onSubmitted,
+        Action onInProgress,
+        Action onCanceled,
+        Action onSucceeded,
+        Action onFailed,
+        Action onPartiallySucceeded,
+        Action<string> otherwise)
+    {
+        if (this == Submitted) onSubmitted();
+        else if (this == InProgress) onInProgress();
+        else if (this == Canceled) onCanceled();
+        else if (this == Succeeded) onSucceeded();
+        else if (this == Failed) onFailed();
+        else if (this == PartiallySucceeded) onPartiallySucceeded();
+        else otherwise(Value);
+    }
+}

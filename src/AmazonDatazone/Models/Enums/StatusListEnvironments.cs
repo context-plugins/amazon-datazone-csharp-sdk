@@ -1,0 +1,102 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonDatazone.Core.Enum;
+
+namespace AmazonDatazone.Models.Enums;
+
+[JsonConverter(typeof(StringEnumConverter<StatusListEnvironments>))]
+public sealed class StatusListEnvironments : OpenStringEnum<StatusListEnvironments>
+{
+    private StatusListEnvironments(string value) : base(value)
+    {
+    }
+
+    public static readonly StatusListEnvironments Active = new("ACTIVE");
+
+    public static readonly StatusListEnvironments Creating = new("CREATING");
+
+    public static readonly StatusListEnvironments Updating = new("UPDATING");
+
+    public static readonly StatusListEnvironments Deleting = new("DELETING");
+
+    public static readonly StatusListEnvironments CreateFailed = new("CREATE_FAILED");
+
+    public static readonly StatusListEnvironments UpdateFailed = new("UPDATE_FAILED");
+
+    public static readonly StatusListEnvironments DeleteFailed = new("DELETE_FAILED");
+
+    public static readonly StatusListEnvironments ValidationFailed = new("VALIDATION_FAILED");
+
+    public static readonly StatusListEnvironments Suspended = new("SUSPENDED");
+
+    public static readonly StatusListEnvironments Disabled = new("DISABLED");
+
+    public static readonly StatusListEnvironments Expired = new("EXPIRED");
+
+    public static readonly StatusListEnvironments Deleted = new("DELETED");
+
+    public static readonly StatusListEnvironments Inaccessible = new("INACCESSIBLE");
+
+    public TResult Match<TResult>(Func<TResult> onActive,
+        Func<TResult> onCreating,
+        Func<TResult> onUpdating,
+        Func<TResult> onDeleting,
+        Func<TResult> onCreateFailed,
+        Func<TResult> onUpdateFailed,
+        Func<TResult> onDeleteFailed,
+        Func<TResult> onValidationFailed,
+        Func<TResult> onSuspended,
+        Func<TResult> onDisabled,
+        Func<TResult> onExpired,
+        Func<TResult> onDeleted,
+        Func<TResult> onInaccessible,
+        Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == Active => onActive(),
+            _ when this == Creating => onCreating(),
+            _ when this == Updating => onUpdating(),
+            _ when this == Deleting => onDeleting(),
+            _ when this == CreateFailed => onCreateFailed(),
+            _ when this == UpdateFailed => onUpdateFailed(),
+            _ when this == DeleteFailed => onDeleteFailed(),
+            _ when this == ValidationFailed => onValidationFailed(),
+            _ when this == Suspended => onSuspended(),
+            _ when this == Disabled => onDisabled(),
+            _ when this == Expired => onExpired(),
+            _ when this == Deleted => onDeleted(),
+            _ when this == Inaccessible => onInaccessible(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onActive,
+        Action onCreating,
+        Action onUpdating,
+        Action onDeleting,
+        Action onCreateFailed,
+        Action onUpdateFailed,
+        Action onDeleteFailed,
+        Action onValidationFailed,
+        Action onSuspended,
+        Action onDisabled,
+        Action onExpired,
+        Action onDeleted,
+        Action onInaccessible,
+        Action<string> otherwise)
+    {
+        if (this == Active) onActive();
+        else if (this == Creating) onCreating();
+        else if (this == Updating) onUpdating();
+        else if (this == Deleting) onDeleting();
+        else if (this == CreateFailed) onCreateFailed();
+        else if (this == UpdateFailed) onUpdateFailed();
+        else if (this == DeleteFailed) onDeleteFailed();
+        else if (this == ValidationFailed) onValidationFailed();
+        else if (this == Suspended) onSuspended();
+        else if (this == Disabled) onDisabled();
+        else if (this == Expired) onExpired();
+        else if (this == Deleted) onDeleted();
+        else if (this == Inaccessible) onInaccessible();
+        else otherwise(Value);
+    }
+}

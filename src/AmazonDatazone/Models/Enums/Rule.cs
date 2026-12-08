@@ -1,0 +1,35 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonDatazone.Core.Enum;
+
+namespace AmazonDatazone.Models.Enums;
+
+/// <summary>
+/// Specifies whether you want to accept the top prediction for all targets or none.
+/// </summary>
+[JsonConverter(typeof(StringEnumConverter<Rule>))]
+public sealed class Rule : OpenStringEnum<Rule>
+{
+    private Rule(string value) : base(value)
+    {
+    }
+
+    public static readonly Rule All = new("ALL");
+
+    public static readonly Rule None = new("NONE");
+
+    public TResult Match<TResult>(Func<TResult> onAll, Func<TResult> onNone, Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == All => onAll(),
+            _ when this == None => onNone(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onAll, Action onNone, Action<string> otherwise)
+    {
+        if (this == All) onAll();
+        else if (this == None) onNone();
+        else otherwise(Value);
+    }
+}
